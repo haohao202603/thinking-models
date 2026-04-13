@@ -1,0 +1,95 @@
+/* 多元思维模型知识库样式 */
+:root {
+  --bg: #f7f5f0;
+  --text: #2c2c2c;
+  --gold: #b8860b;
+  --gold-light: #daa520;
+  --blue: #1e3a5f;
+  --sidebar-bg: #1a1a1a;
+  --sidebar-text: #e8e8e8;
+  --card-bg: #fff;
+  --shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Serif SC', serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.hamburger { display: none; position: fixed; top: 10px; left: 10px; z-index: 1001; background: var(--blue); color: #fff; border: none; padding: 10px 15px; font-size: 18px; cursor: pointer; border-radius: 4px; }
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 260px;
+  height: 100vh;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  overflow-y: auto;
+  padding: 20px 0;
+}
+
+.sidebar-header { padding: 0 20px 20px; border-bottom: 1px solid #333; }
+.logo { color: var(--gold-light); font-size: 18px; font-weight: 700; text-decoration: none; }
+
+.nav-link { display: block; padding: 10px 20px; color: var(--sidebar-text); text-decoration: none; transition: 0.2s; }
+.nav-link:hover { background: #333; }
+
+.nav-group { border-bottom: 1px solid #333; }
+.nav-group-title { padding: 12px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.nav-group-items { display: none; padding-left: 10px; }
+.nav-group-items.open { display: block; }
+
+.badge { background: var(--blue); font-size: 11px; padding: 2px 6px; border-radius: 10px; }
+
+.search-box { padding: 10px 20px; }
+.search-box input { width: 100%; padding: 8px; border-radius: 4px; border: none; }
+
+.main { margin-left: 260px; padding: 20px; min-height: 100vh; }
+
+.hero-section { text-align: center; padding: 60px 20px; background: linear-gradient(135deg, var(--blue) 0%, #2e5a8f 100%); color: #fff; border-radius: 12px; margin-bottom: 30px; }
+.hero-eyebrow { color: var(--gold-light); font-size: 14px; letter-spacing: 2px; margin-bottom: 10px; }
+.hero-title { font-size: 48px; font-weight: 900; }
+.hero-title .gold { color: var(--gold-light); }
+.hero-sub { margin-top: 15px; font-size: 16px; opacity: 0.8; }
+
+.stats-row { display: flex; justify-content: center; gap: 20px; margin-bottom: 30px; }
+.stat-item { background: var(--card-bg); padding: 20px 30px; border-radius: 8px; text-align: center; box-shadow: var(--shadow); text-decoration: none; color: var(--text); }
+.stat-num { font-size: 32px; font-weight: 700; color: var(--blue); }
+.stat-label { font-size: 14px; opacity: 0.7; }
+
+.nav-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
+.nav-card { display: flex; align-items: center; background: var(--card-bg); padding: 20px; border-radius: 8px; box-shadow: var(--shadow); text-decoration: none; color: var(--text); transition: 0.2s; }
+.nav-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+.nav-card-icon { font-size: 28px; margin-right: 12px; }
+.nav-card-title { font-weight: 600; }
+.nav-card-sub { font-size: 12px; opacity: 0.7; }
+.nav-card-arrow { margin-left: auto; }
+
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+.tag { background: var(--card-bg); padding: 8px 16px; border-radius: 20px; text-decoration: none; color: var(--text); font-size: 14px; box-shadow: var(--shadow); }
+.tag.tier-1 { background: var(--blue); color: #fff; }
+.tag.tier-2 { background: var(--gold); color: #fff; }
+
+.section { margin-bottom: 40px; }
+.section-header { display: flex; align-items: center; margin-bottom: 20px; }
+.section-title { font-weight: 700; }
+.section-line { flex: 1; height: 1px; background: #ddd; margin: 0 15px; }
+
+.gold-divider { height: 30px; position: relative; margin: 40px 0; display: flex; align-items: center; justify-content: center; }
+.gold-divider::before { content: ''; position: absolute; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.gold-divider-diamond { width: 12px; height: 12px; background: var(--gold); transform: rotate(45deg); }
+
+@media (max-width: 768px) {
+  .hamburger { display: block; }
+  .sidebar { transform: translateX(-100%); transition: 0.3s; }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .hero-title { font-size: 32px; }
+  .stats-row { flex-wrap: wrap; }
+}
